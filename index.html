@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="APH - Your all-in-one AI Photo Studio. Enhance, edit and transform your photos online.">
+<title>APH — AI Photo Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;background:#09090d;color:#fff}
+header{height:75px;border-bottom:1px solid #24242d;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;background:#09090df2;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:-2px;color:#a78bfa}
+.logo span{color:white}
+nav{display:flex;gap:27px}
+nav a{color:#aaa;text-decoration:none;font-size:14px}
+nav a:hover{color:white}
+.btn{background:#8b5cf6;color:white;padding:12px 20px;border-radius:9px;text-decoration:none;border:0;font-weight:700;cursor:pointer}
+.hero{text-align:center;padding:105px 20px 75px;background:radial-gradient(ellipse at 50% 0%,#39216a55,transparent 65%)}
+.tag{display:inline-block;border:1px solid #6744a0;padding:8px 15px;border-radius:30px;color:#c4b5fd;font-size:12px;margin-bottom:25px}
+h1{font-size:clamp(43px,7vw,76px);letter-spacing:-4px;line-height:1.08}
+h1 span{color:#a78bfa}
+.hero p{color:#aaa;margin:22px auto;max-width:570px;line-height:1.8}
+.hero .btn{display:inline-block;margin-top:12px}
+.section{padding:65px 7%}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:32px;letter-spacing:-1px}
+.section-head p{color:#92929e;margin-top:12px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.tool{background:#13131b;border:1px solid #272733;padding:25px;border-radius:15px;transition:.2s}
+.tool:hover{border-color:#9367ed;transform:translateY(-4px)}
+.tool .emoji{font-size:30px}
+.tool h3{margin:17px 0 9px;font-size:17px}
+.tool p{color:#999;font-size:13px;line-height:1.7}
+.tool a{display:inline-block;margin-top:19px;color:#b69aff;text-decoration:none;font-size:13px;font-weight:bold}
+.upload-section{background:#11111a;border:1px solid #292938;border-radius:18px;padding:35px;text-align:center;max-width:750px;margin:auto}
+.drop{border:2px dashed #65518d;border-radius:13px;padding:45px 15px;margin-top:23px;cursor:pointer}
+.drop:hover{background:#20182f}
+.drop p{color:#aaa;margin:12px 0}
+#preview{max-width:100%;max-height:300px;margin-top:20px;border-radius:10px;display:none}
+footer{border-top:1px solid #252530;padding:35px 7%;text-align:center;color:#888;font-size:13px}
+footer a{color:#b69aff;text-decoration:none;margin:0 10px}
+@media(max-width:600px){
+header{padding:0 5%}nav{gap:12px}nav a{font-size:12px}
+header .btn{padding:9px 12px;font-size:12px}
+.hero{padding:80px 18px 60px}h1{letter-spacing:-2px}
+.section{padding:50px 5%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">APH<span>.</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#tools">Tools</a>
+  <a href="#about">About</a>
+ </nav>
+ <a href="#tools" class="btn">Explore Tools</a>
+</header>
+
+<section class="hero" id="home">
+ <div class="tag">✦ YOUR ALL-IN-ONE PHOTO STUDIO</div>
+ <h1>Make every photo<br><span>extraordinary.</span></h1>
+ <p>Enhance, transform and create stunning images with the power of AI. Everything you need, all in one place.</p>
+ <a href="#tools" class="btn">Explore AI Tools →</a>
+</section>
+
+<section class="section" id="tools">
+ <div class="section-head">
+  <h2>Explore our tools</h2>
+  <p>Everything your photos need.</p>
+ </div>
+ <div class="tools">
+  <div class="tool"><div class="emoji">✂️</div><h3>Background Remover</h3><p>Remove image backgrounds with AI.</p><a href="#upload">Try tool →</a></div>
+  <div class="tool"><div class="emoji">✨</div><h3>AI Image Enhancer</h3><p>Improve clarity and image quality.</p><a href="#upload">Try tool →</a></div>
+  <div class="tool"><div class="emoji">🔍</div><h3>Image Upscaler</h3><p>Increase image resolution.</p><a href="#upload">Try tool →</a></div>
+  <div class="tool"><div class="emoji">🎨</div><h3>Photo to Anime</h3><p>Transform photos into anime artwork.</p><a href="#upload">Try tool →</a></div>
+  <div class="tool"><div class="emoji">👤</div><h3>AI Headshots</h3><p>Create professional-looking portraits.</p><a href="#upload">Try tool →</a></div>
+  <div class="tool"><div class="emoji">🪄</div><h3>Object Remover</h3><p>Remove unwanted objects from photos.</p><a href="#upload">Try tool →</a></div>
+  <div class="tool"><div class="emoji">📸</div><h3>Photo Restoration</h3><p>Bring old photographs back to life.</p><a href="#upload">Try tool →</a></div>
+  <div class="tool"><div class="emoji">🖼️</div><h3>AI Image Generator</h3><p>Create images from text descriptions.</p><a href="#upload">Try tool →</a></div>
+  <div class="tool"><div class="emoji">📄</div><h3>Passport Photo Maker</h3><p>Prepare passport-size photographs.</p><a href="#upload">Try tool →</a></div>
+  <div class="tool"><div class="emoji">📦</div><h3>Image Compressor</h3><p>Reduce image file size easily.</p><a href="#upload">Try tool →</a></div>
+ </div>
+</section>
+
+<section class="section" id="upload">
+ <div class="upload-section">
+  <h2>Start with your photo</h2>
+  <p style="color:#999;margin-top:12px">Upload an image to preview it.</p>
+  <label class="drop" for="photo">
+   <div style="font-size:35px">☁️</div>
+   <strong>Click to upload your image</strong>
+   <p>JPG, PNG or WEBP</p>
+   <input id="photo" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+  </label>
+  <img id="preview" alt="Your uploaded image preview">
+  <p id="filename" style="color:#aaa;margin-top:12px"></p>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="section-head">
+  <h2>Welcome to APH</h2>
+  <p>One studio. Endless creative possibilities.</p>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">APH<span>.</span></div>
+ <p style="margin:15px 0">Your all-in-one AI Photo Studio.</p>
+ <p>
+  <a href="#about">About</a>
+  <a href="mailto:contact@aphstudio.com">Contact</a>
+  <a href="#">Privacy Policy</a>
+  <a href="#">Terms</a>
+ </p>
+ <p style="margin-top:20px">© 2026 APH. All rights reserved.</p>
+</footer>
+
+<script>
+const photo=document.getElementById('photo');
+photo.addEventListener('change',()=>{
+ const file=photo.files[0];
+ if(!file)return;
+ const preview=document.getElementById('preview');
+ preview.src=URL.createObjectURL(file);
+ preview.style.display='block';
+ document.getElementById('filename').textContent=file.name;
+});
+</script>
+</body>
+</html>
