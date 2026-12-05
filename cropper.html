@@ -1,38 +1,158 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image Cropper | APH Studio</title><meta name="description" content="Crop an image by setting exact pixel dimensions."><style>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Cropper — APH Studio</title>
+<meta name="description" content="Crop, rotate, straighten and flip images visually with live preview using APH Studio.">
+<style>
 :root{--bg:#090910;--panel:#131320;--line:#29293b;--text:#f4f3ff;--muted:#a09fb4;--purple:#9876ff;--pink:#d48aff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#211638 0,transparent 32%),var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1080px)/2))}
-.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px;color:white;text-decoration:none}.logo span{color:var(--purple)}
-header a.back{color:var(--muted);text-decoration:none;font-size:14px}
-main{max-width:1080px;margin:55px auto;padding:0 22px}.eyebrow{color:#c2aaff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:bold}
-h1{font-size:clamp(32px,5vw,48px);margin:12px 0}.desc{color:var(--muted);line-height:1.7;max-width:650px}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px;min-width:0}
-h2{font-size:16px;margin:0 0 18px}.upload{border:1px dashed #665493;border-radius:13px;padding:26px;text-align:center;background:#191527;cursor:pointer;color:var(--muted)}
-.upload strong{display:block;color:white;margin-bottom:7px}.upload input{display:none}
-label{display:block;color:var(--muted);font-size:13px;margin:17px 0 7px}input[type=text],input[type=number],select{width:100%;background:#0d0d17;color:white;border:1px solid var(--line);padding:12px;border-radius:9px;outline:none}
-input[type=range]{width:100%;accent-color:var(--purple)}.row{display:flex;gap:12px}.row>div{flex:1;min-width:0}
-button,.download{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:linear-gradient(100deg,#8b68ff,#bd78ee);color:white;padding:12px 17px;font-weight:bold;cursor:pointer;text-decoration:none;margin-top:18px}
-button.secondary{background:#242438;border:1px solid var(--line)}button:disabled{opacity:.4;cursor:not-allowed}
-.preview{min-height:260px;border:1px solid var(--line);border-radius:13px;background:#0d0d16;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#77768b}
-.preview img{max-width:100%;max-height:420px;object-fit:contain}.preview canvas{max-width:100%;height:auto;cursor:crosshair}
-.status{font-size:13px;color:var(--muted);margin-top:13px;line-height:1.6}.result{margin-top:15px;color:#cbbaff;font-size:13px;white-space:pre-wrap}
-footer{text-align:center;color:#77768b;font-size:12px;padding:35px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}main{margin:35px auto}header{height:64px}}
-</style></head>
-<body><header><a class="logo" href="index.html">APH<span>.</span></a><a class="back" href="index.html">← Back to all tools</a></header>
-<main><div class="eyebrow">APH IMAGE TOOLS</div><h1>Image Cropper</h1><p class="desc">Crop an image by setting exact pixel dimensions. Your image is processed locally in your browser and is not uploaded to an APH server.</p>
-<div class="layout"><section class="panel"><h2>1. Choose an image</h2><label class="upload" for="file"><strong>＋ Select an image</strong>JPG, PNG, WebP, GIF and other browser-supported formats<input id="file" type="file" accept="image/*"></label>
-<div id="controls"><div class="row"><div><label>Left (X)</label><input id="x" type="number" min="0" value="0"></div><div><label>Top (Y)</label><input id="y" type="number" min="0" value="0"></div></div><div class="row"><div><label>Width</label><input id="w" type="number" min="1" value="500"></div><div><label>Height</label><input id="h" type="number" min="1" value="500"></div></div></div><button id="process" disabled>Process & Download</button><div id="status" class="status">Choose an image to begin.</div><div id="result" class="result"></div></section>
-<section class="panel"><h2>Image preview</h2><div class="preview" id="preview">Your image preview will appear here</div></section></div></main><footer>© <span id="year"></span> APH Studio · Private browser-based processing</footer>
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1160px)/2))}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px;color:white;text-decoration:none}.logo span{color:var(--purple)}header a.back{color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:1160px;margin:42px auto;padding:0 22px}.eyebrow{color:#c2aaff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:bold}
+h1{font-size:clamp(32px,5vw,46px);margin:12px 0}.desc{color:var(--muted);line-height:1.65;max-width:700px}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);gap:20px;margin-top:28px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+h2{font-size:16px;margin:0 0 15px}.upload{display:block;border:1px dashed #665493;border-radius:13px;padding:17px;text-align:center;background:#191527;cursor:pointer;color:var(--muted);margin-bottom:16px}.upload strong{color:white}.upload input{display:none}
+.stage-wrap{width:100%;height:min(58vw,560px);min-height:300px;display:flex;align-items:center;justify-content:center;background:#080810;border:1px solid var(--line);border-radius:13px;overflow:hidden;position:relative}
+.stage{position:relative;max-width:100%;max-height:100%;line-height:0;touch-action:none;user-select:none}
+#imageCanvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.crop-box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.56);cursor:move;touch-action:none}
+.crop-box:before,.crop-box:after{content:"";position:absolute;pointer-events:none}
+.grid-lines{position:absolute;inset:0;background:linear-gradient(to right,transparent 33.15%,rgba(255,255,255,.55) 33.33%,transparent 33.5%,transparent 66.48%,rgba(255,255,255,.55) 66.66%,transparent 66.84%),linear-gradient(to bottom,transparent 33.15%,rgba(255,255,255,.55) 33.33%,transparent 33.5%,transparent 66.48%,rgba(255,255,255,.55) 66.66%,transparent 66.84%);pointer-events:none}
+.handle{position:absolute;width:15px;height:15px;background:white;border:2px solid #8060ef;border-radius:4px;z-index:3;touch-action:none}
+.handle.nw{left:-8px;top:-8px;cursor:nwse-resize}.handle.ne{right:-8px;top:-8px;cursor:nesw-resize}.handle.sw{left:-8px;bottom:-8px;cursor:nesw-resize}.handle.se{right:-8px;bottom:-8px;cursor:nwse-resize}
+.handle.n{left:calc(50% - 7px);top:-8px;cursor:ns-resize}.handle.s{left:calc(50% - 7px);bottom:-8px;cursor:ns-resize}.handle.e{right:-8px;top:calc(50% - 7px);cursor:ew-resize}.handle.w{left:-8px;top:calc(50% - 7px);cursor:ew-resize}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.btn{border:1px solid var(--line);border-radius:9px;background:#242438;color:white;padding:10px 13px;font-weight:600;cursor:pointer}.btn:hover{border-color:var(--purple)}.btn.primary{border:0;background:linear-gradient(100deg,#8b68ff,#bd78ee)}
+.control{margin:18px 0}.control label{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:9px}.control input[type=range]{width:100%;accent-color:var(--purple)}
+select{width:100%;background:#0d0d17;color:white;border:1px solid var(--line);padding:11px;border-radius:9px}
+.check{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:13px}.check input{accent-color:var(--purple)}
+.preview{background:#090910;border:1px solid var(--line);border-radius:12px;min-height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden}.preview canvas{max-width:100%;max-height:260px;object-fit:contain}
+.dimensions{color:#cbbaff;font-size:12px;margin-top:9px;line-height:1.5}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.status{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#77768b;font-size:12px;padding:30px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stage-wrap{height:65vw;min-height:260px}.panel{padding:15px}main{margin:30px auto}header{height:64px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">APH<span>.</span></a><a class="back" href="index.html">← Back to all tools</a></header>
+<main>
+<div class="eyebrow">APH IMAGE TOOLS</div>
+<h1>Image Cropper</h1>
+<p class="desc">Crop visually by dragging the frame and its handles. Rotate, straighten, flip and see the result update instantly. Everything runs locally in your browser.</p>
+<div class="layout">
+<section class="panel">
+<h2>1. Select and adjust your image</h2>
+<label class="upload" for="file"><strong>＋ Choose an image</strong><br><small>JPG, PNG, WebP and browser-supported image formats</small><input id="file" type="file" accept="image/*"></label>
+<div class="stage-wrap" id="stageWrap"><div class="stage" id="stage"><canvas id="imageCanvas"></canvas><div class="crop-box" id="cropBox" hidden><div class="grid-lines"></div><i class="handle nw" data-h="nw"></i><i class="handle n" data-h="n"></i><i class="handle ne" data-h="ne"></i><i class="handle e" data-h="e"></i><i class="handle se" data-h="se"></i><i class="handle s" data-h="s"></i><i class="handle sw" data-h="sw"></i><i class="handle w" data-h="w"></i></div></div></div>
+<div class="toolbar"><button class="btn" id="left">↶ Rotate 90°</button><button class="btn" id="right">↷ Rotate 90°</button><button class="btn" id="flipH">↔ Flip H</button><button class="btn" id="flipV">↕ Flip V</button><button class="btn" id="reset">Reset</button></div>
+<div class="control"><label for="straighten"><span>Straighten / Tilt</span><b id="angleLabel">0°</b></label><input id="straighten" type="range" min="-45" max="45" step="0.1" value="0"></div>
+<div class="control"><label for="ratio">Crop aspect ratio</label><select id="ratio"><option value="free">Free</option><option value="1:1">1:1 Square</option><option value="4:3">4:3</option><option value="3:2">3:2</option><option value="16:9">16:9</option><option value="9:16">9:16 Portrait</option><option value="4:5">4:5 Portrait</option><option value="custom">Original image ratio</option></select></div>
+<label class="check"><input id="lock" type="checkbox"> Lock aspect ratio while resizing</label>
+</section>
+<section class="panel">
+<h2>2. Live crop preview</h2>
+<div class="preview" id="preview">Your cropped result appears here</div>
+<div class="dimensions" id="dimensions">Choose an image to start cropping.</div>
+<div class="control"><label for="format">Download format</label><select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+<div class="control" id="qualityWrap" hidden><label for="quality"><span>Quality</span><b id="qualityLabel">92%</b></label><input id="quality" type="range" min="10" max="100" value="92"></div>
+<div class="actions"><button class="btn primary" id="download" disabled>Download cropped image</button><button class="btn" id="resetCrop" disabled>Reset crop frame</button></div>
+<p class="status" id="status">Tip: drag inside the frame to move it. Drag any white handle to resize. On mobile, use your finger.</p>
+</section>
+</div>
+</main>
+<footer>© <span id="year"></span> APH Studio · Images stay on your device</footer>
 <script>
-let img=null,file=null;const $=s=>document.querySelector(s);$('#year').textContent=new Date().getFullYear();
-function status(t){$('#status').textContent=t}function val(id){return $('#'+id).value}
-function makeCanvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
-function download(c,name,type){c.toBlob(b=>{if(!b){status('This output format is not supported by your browser.');return}let a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);status('Your file is ready. Download started.') },type,0.92)}
-let previewCanvas=document.createElement('canvas');
-$('#file').addEventListener('change',e=>{file=e.target.files[0];if(!file)return;let u=URL.createObjectURL(file),im=new Image();im.onload=()=>{img=im;previewCanvas=makeCanvas(img.naturalWidth,img.naturalHeight);previewCanvas.getContext('2d').drawImage(img,0,0);$('#preview').innerHTML='';$('#preview').appendChild(previewCanvas);$('#process').disabled=false;status(`${file.name} · ${img.naturalWidth} × ${img.naturalHeight} px`)};im.onerror=()=>status('This image format could not be opened by your browser.');im.src=u});
+const $=s=>document.querySelector(s);
+const fileInput=$('#file'), canvas=$('#imageCanvas'),ctx=canvas.getContext('2d'),stage=$('#stage'),box=$('#cropBox');
+const preview=$('#preview'),dims=$('#dimensions'),status=$('#status');
+let img=null,bitmap=null,rotation=0,flipX=false,flipY=false,crop={x:0,y:0,w:0,h:0},drag=null,displayScale=1,sourceFile=null,renderTimer=0;
+$('#year').textContent=new Date().getFullYear();
 
-document.querySelector('#process').onclick=()=>{if(!img)return;let x=+val('x'),y=+val('y'),w=+val('w'),h=+val('h');if(w<1||h<1||x<0||y<0||x+w>img.naturalWidth||y+h>img.naturalHeight){status('Crop values are outside the image bounds.');return}let c=makeCanvas(w,h);c.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h);download(c,'aph-cropped.png','image/png')};
-
-</script></body></html>
+function setStatus(t){status.textContent=t}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function rotatedSize(){let r=rotation*Math.PI/180,c=Math.abs(Math.cos(r)),s=Math.abs(Math.sin(r));return {w:Math.ceil(img.naturalWidth*c+img.naturalHeight*s),h:Math.ceil(img.naturalWidth*s+img.naturalHeight*c)}}
+function makeRotatedCanvas(){
+ const sz=rotatedSize(),c=document.createElement('canvas');c.width=sz.w;c.height=sz.h;const x=c.getContext('2d');
+ x.translate(sz.w/2,sz.h/2);x.rotate(rotation*Math.PI/180);x.scale(flipX?-1:1,flipY?-1:1);
+ x.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);return c;
+}
+function fitStage(){
+ const wrap=$('#stageWrap'),maxW=wrap.clientWidth-24,maxH=wrap.clientHeight-24,sz=rotatedSize();
+ displayScale=Math.min(maxW/sz.w,maxH/sz.h,1);
+ const w=Math.max(1,Math.round(sz.w*displayScale)),h=Math.max(1,Math.round(sz.h*displayScale));
+ stage.style.width=w+'px';stage.style.height=h+'px';canvas.width=w;canvas.height=h;canvas.style.width=w+'px';canvas.style.height=h+'px';
+ const c=makeRotatedCanvas();ctx.clearRect(0,0,w,h);ctx.drawImage(c,0,0,w,h);
+}
+function initialCrop(){let pad=.08;crop={x:canvas.width*pad,y:canvas.height*pad,w:canvas.width*(1-2*pad),h:canvas.height*(1-2*pad)};applyRatio(false);updateBox()}
+function ratioValue(){let v=$('#ratio').value;if(v==='free')return null;if(v==='custom')return img.naturalWidth/img.naturalHeight;let [a,b]=v.split(':').map(Number);return a/b}
+function applyRatio(fromResize=true){
+ let r=ratioValue();if(!r)return;
+ if(fromResize){let nw=crop.w,nh=nw/r;if(nh>canvas.height-crop.y){nh=canvas.height-crop.y;nw=nh*r}crop.w=nw;crop.h=nh}
+ else {let w=crop.w,h=w/r;if(h>canvas.height*.84){h=canvas.height*.84;w=h*r}crop.w=w;crop.h=h;crop.x=(canvas.width-w)/2;crop.y=(canvas.height-h)/2}
+ crop.x=clamp(crop.x,0,canvas.width-crop.w);crop.y=clamp(crop.y,0,canvas.height-crop.h);
+}
+function updateBox(){
+ if(!img)return;box.hidden=false;box.style.left=crop.x+'px';box.style.top=crop.y+'px';box.style.width=crop.w+'px';box.style.height=crop.h+'px';updatePreview();
+}
+function updatePreview(){
+ if(!img)return;
+ const out=makeCropCanvas();preview.innerHTML='';preview.appendChild(out);
+ dims.textContent=`Output: ${out.width} × ${out.height} px · Selection: ${Math.round(crop.w/displayScale)} × ${Math.round(crop.h/displayScale)} px`;
+}
+function makeCropCanvas(){
+ const full=makeRotatedCanvas(),sx=crop.x/displayScale,sy=crop.y/displayScale,sw=crop.w/displayScale,sh=crop.h/displayScale;
+ const c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw));c.height=Math.max(1,Math.round(sh));
+ c.getContext('2d').drawImage(full,sx,sy,sw,sh,0,0,c.width,c.height);return c;
+}
+function pointerPos(e){const r=stage.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+function startDrag(e,handle){
+ if(!img)return;e.preventDefault();e.stopPropagation();const p=pointerPos(e);
+ drag={handle,start:p,orig:{...crop}};box.setPointerCapture?.(e.pointerId);
+}
+box.addEventListener('pointerdown',e=>{const h=e.target.dataset.h||'move';startDrag(e,h)});
+window.addEventListener('pointermove',e=>{
+ if(!drag)return;const p=pointerPos(e),dx=p.x-drag.start.x,dy=p.y-drag.start.y,o=drag.orig;
+ if(drag.handle==='move'){crop.x=clamp(o.x+dx,0,canvas.width-o.w);crop.y=clamp(o.y+dy,0,canvas.height-o.h)}
+ else{
+ let left=o.x,top=o.y,right=o.x+o.w,bottom=o.y+o.h,h=drag.handle;
+ if(h.includes('w'))left=clamp(o.x+dx,0,right-24);if(h.includes('e'))right=clamp(o.x+o.w+dx,left+24,canvas.width);
+ if(h.includes('n'))top=clamp(o.y+dy,0,bottom-24);if(h.includes('s'))bottom=clamp(o.y+o.h+dy,top+24,canvas.height);
+ let r=$('#lock').checked?o.w/o.h:ratioValue();
+ if(r){let nw=right-left,nh=bottom-top;if(Math.abs(dx)>Math.abs(dy)){nh=nw/r;if(h.includes('n'))top=bottom-nh;else bottom=top+nh}else{nw=nh*r;if(h.includes('w'))left=right-nw;else right=left+nw}
+ if(left<0){left=0;right=Math.min(canvas.width,left+(bottom-top)*r)}if(top<0){top=0;bottom=Math.min(canvas.height,top+(right-left)/r)}
+ if(right>canvas.width){right=canvas.width;left=Math.max(0,right-(bottom-top)*r)}if(bottom>canvas.height){bottom=canvas.height;top=Math.max(0,bottom-(right-left)/r)}
+ }
+ crop={x:left,y:top,w:right-left,h:bottom-top};
+ }
+ updateBox();
+});
+window.addEventListener('pointerup',()=>drag=null);
+function redraw(){if(!img)return;fitStage();crop.x=clamp(crop.x,0,canvas.width-20);crop.y=clamp(crop.y,0,canvas.height-20);crop.w=clamp(crop.w,20,canvas.width-crop.x);crop.h=clamp(crop.h,20,canvas.height-crop.y);updateBox()}
+function resetAll(){rotation=0;flipX=false;flipY=false;$('#straighten').value=0;$('#angleLabel').textContent='0°';$('#ratio').value='free';fitStage();initialCrop()}
+fileInput.addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){setStatus('Please choose a valid image file.');return}
+ sourceFile=f;const url=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{img=im;resetAll();$('#download').disabled=false;$('#resetCrop').disabled=false;setStatus(`${f.name} loaded. Drag the crop frame or its handles to adjust.`);URL.revokeObjectURL(url)};
+ im.onerror=()=>setStatus('This image format is not supported by your browser.');im.src=url;
+});
+$('#left').onclick=()=>{if(!img)return;rotation-=90;$('#straighten').value=0;$('#angleLabel').textContent='0°';redraw();setStatus('Rotated 90° counter-clockwise.')};
+$('#right').onclick=()=>{if(!img)return;rotation+=90;$('#straighten').value=0;$('#angleLabel').textContent='0°';redraw();setStatus('Rotated 90° clockwise.')};
+$('#flipH').onclick=()=>{if(!img)return;flipX=!flipX;redraw()};
+$('#flipV').onclick=()=>{if(!img)return;flipY=!flipY;redraw()};
+$('#reset').onclick=()=>{if(img)resetAll()};
+$('#straighten').addEventListener('input',e=>{if(!img)return;rotation=Number(e.target.value);$('#angleLabel').textContent=rotation.toFixed(1)+'°';redraw()});
+$('#ratio').onchange=()=>{if(!img)return;applyRatio(false);updateBox()};
+$('#resetCrop').onclick=()=>{if(!img)return;initialCrop()};
+$('#format').onchange=()=>{$('#qualityWrap').hidden=$('#format').value==='image/png'};
+$('#quality').oninput=()=>$('#qualityLabel').textContent=$('#quality').value+'%';
+$('#download').onclick=()=>{
+ if(!img)return;const c=makeCropCanvas(),type=$('#format').value,q=Number($('#quality').value)/100;
+ c.toBlob(blob=>{if(!blob){setStatus('Could not create this file format in your browser.');return}
+ const ext=type==='image/jpeg'?'jpg':type.split('/')[1],a=document.createElement('a'),url=URL.createObjectURL(blob);
+ a.href=url;a.download=`aph-cropped.${ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);setStatus('Your cropped image has been downloaded.');
+ },type,q);
+};
+let resizeObserver=new ResizeObserver(()=>{if(img){const old={...crop},oldW=canvas.width,oldH=canvas.height;fitStage();crop={x:old.x/oldW*canvas.width,y:old.y/oldH*canvas.height,w:old.w/oldW*canvas.width,h:old.h/oldH*canvas.height};updateBox()}});
+resizeObserver.observe($('#stageWrap'));
+</script>
+</body></html>
